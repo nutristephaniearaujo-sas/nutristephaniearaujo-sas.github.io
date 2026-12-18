@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in da semana</title>
+<meta name="claude:search" content="Check-in semanal do Ciclo 21 Longevidade. A participante escolhe a semana, marca as missões que cumpriu, avalia energia e sono e responde três perguntas; ao final envia tudo à nutricionista pelo WhatsApp. Formulário elegante em bordô, dourado e creme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#EDE4D8;--card:#F7F2EB;--ink:#2B1A1E;--soft:#6B5358;--wine:#7B1535;--gold:#8A6A35;--line:#B8965A;--thin:#D9C7AE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-bottom:calc(120px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:300 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lora,Georgia,serif;margin:0;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#7B1535;border-bottom:3px solid #B8965A;color:#F7F2EB;padding:56px 20px 64px}
+header .w,main{max-width:760px;margin:0 auto}
+header h1{font-size:clamp(38px,7vw,56px)}
+header p{margin:14px 0 0;max-width:600px;font-size:17px;color:#EDE4D8}
+header small{display:block;margin-top:18px;color:#D9BE8E;font-size:14px}
+</style>
+<header><div class="w">
+<h1>Check-in da semana</h1>
+<p>Um momento para olhar com carinho para a sua semana. Leva cerca de 3 minutos, e no final você me envia pelo WhatsApp.</p>
+<small>Ciclo 21 Longevidade · Stephanie Araújo · Nutricionista cardiovascular · CRN8 13998</small>
+</div></header>
+
+<style>
+main{padding:32px 16px 24px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h2{font-size:26px;color:var(--wine);margin-bottom:6px}
+.card>p{margin:0 0 16px;color:var(--soft);font-size:15px}
+label.f,.lb{display:block;font-weight:400;margin:16px 0 8px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FFFDF9;border:1px solid var(--thin);border-radius:12px;padding:12px 14px}
+textarea{min-height:96px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--thin);border-radius:12px;cursor:pointer;background:#FFFDF9}
+.opts label:has(input:checked){border-color:var(--wine);background:#F3E4E7}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row label{flex:1 1 150px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale label{justify-content:center;flex-direction:column;gap:2px;padding:8px 4px;text-align:center;font-size:13px}
+.scale b{font:700 20px Lora,serif;color:var(--wine)}
+input[type=radio],input[type=checkbox]{accent-color:#7B1535;width:20px;height:20px;flex:none}
+.scale input{position:absolute;opacity:0}
+.scale label:has(input:focus-visible){outline:3px solid #B8965A}
+:focus-visible{outline:3px solid #B8965A;outline-offset:2px}
+.hint{font-size:13px;color:var(--soft);display:flex;justify-content:space-between;margin-top:4px}
+</style>
+<main>
+<form id="form" novalidate>
+<section class="card">
+<h2>Sobre você</h2>
+<label class="f" for="nome">Seu primeiro nome</label>
+<input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Ex.: Helena">
+<label class="f" for="mes">Turma (mês)</label>
+<input type="text" id="mes" name="mes" placeholder="Ex.: Janeiro">
+<p class="lb">De qual semana é este check-in?</p>
+<div class="opts row" id="semanas"></div>
+</section>
+
+<section class="card">
+<h2 id="tit">Missões da semana</h2>
+<p>Marque as missões que você cumpriu. Cada passo conta.</p>
+<div class="opts" id="missoes"></div>
+</section>
+
+<section class="card">
+<h2>Como você se sente</h2>
+<p class="lb" id="lenergia">Sua energia nesta semana</p>
+<div class="opts scale" id="energia" role="radiogroup" aria-labelledby="lenergia"></div>
+<div class="hint"><span>Muito baixa</span><span>Ótima</span></div>
+<p class="lb" id="lsono">A qualidade do seu sono</p>
+<div class="opts scale" id="sono" role="radiogroup" aria-labelledby="lsono"></div>
+<div class="hint"><span>Muito ruim</span><span>Ótima</span></div>
+</section>
+
+<section class="card">
+<h2>Sua semana em palavras</h2>
+<p>Não é preciso citar peso, medidas nem exames.</p>
+<div id="perguntas"></div>
+</section>
+</form>
+</main>
+
+<style>
+.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:2px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgb(0 0 0 / .08)}
+.bar .w{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.st{font-size:14px;color:var(--soft)}
+.st b{display:block;font:700 24px Lora,serif;color:var(--wine)}
+.send{flex:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 20px;border-radius:999px;background:#7B1535;color:#fff;text-decoration:none;font-weight:500}
+.send[aria-disabled=true]{background:#9C8A8E;pointer-events:none}
+</style>
+<div class="bar" role="region" aria-label="Envio"><div class="w">
+<div class="st"><b id="feitas">0/7</b><span id="status">missões cumpridas</span></div>
+<a class="send" id="enviar" href="#" aria-disabled="true">Enviar pelo WhatsApp</a>
+</div></div>
+
+<script>
+{
+const W=[
+{t:'Semana 1. O prato que protege',m:['Azeite como gordura principal','Leguminosa em uma refeição','Um punhado de castanhas','Peixe planejado na semana','Troca de um ultraprocessado','Receita da salada de grão-de-bico','Mapa do Coração respondido'],
+q:['Qual missão foi mais fácil para você?','Qual foi a mais desafiadora?','Qual hábito você quer manter para sempre?']},
+{t:'Semana 2. Cores que protegem',m:['Três cores no almoço','Uma fruta roxa ou vermelha','Folhas verde-escuras','Proteína no café da manhã','Aveia, linhaça ou chia','Sal de ervas da casa','Participei do encontro ao vivo'],
+q:['Quantas cores apareceram no seu prato nesta semana?','Qual alimento novo entrou na sua rotina?','Como está a sua disposição em relação ao início do Ciclo?']},
+{t:'Semana 3. Noites que restauram',m:['Horário fixo para dormir e acordar','Último café até as 14h','Jantar leve, 2 a 3 horas antes de deitar','Uma hora sem telas antes de dormir','Ritual para desacelerar','Caminhada com luz da manhã','Participei do encontro ao vivo'],
+q:['O que mudou nas suas noites nesta semana?','Qual missão mais ajudou o seu sono?','O que você quer levar adiante depois do Ciclo?']}];
+const $=i=>document.getElementById(i),form=$('form');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('semanas').innerHTML=W.map((w,i)=>`<label><input type="radio" name="sem" id="s${i+1}" value="${i}"${i?'':' checked'}> Semana ${i+1}</label>`).join('');
+const sc=(n,l)=>[1,2,3,4,5].map(v=>`<label><input type="radio" name="${n}" id="${n}${v}" value="${v}"><b>${v}</b></label>`).join('');
+$('energia').innerHTML=sc('en');$('sono').innerHTML=sc('so');
+$('perguntas').innerHTML=[0,1,2].map(i=>`<label class="f" for="p${i}" id="lp${i}"></label><textarea id="p${i}" name="p${i}"></textarea>`).join('');
+$('missoes').innerHTML=[0,1,2,3,4,5,6].map(i=>`<label><input type="checkbox" id="m${i}" name="m${i}"> <span id="lm${i}"></span></label>`).join('');
+function sem(){return +form.querySelector('input[name=sem]:checked').value}
+function labels(){const w=W[sem()];$('tit').textContent=w.t;w.m.forEach((t,i)=>$('lm'+i).textContent=t);w.q.forEach((t,i)=>$('lp'+i).textContent=t)}
+function pick(n){const r=form.querySelector(`input[name=${n}]:checked`);return r?r.value:null}
+function upd(){
+const w=W[sem()],feitas=w.m.filter((_,i)=>$('m'+i).checked);
+$('feitas').textContent=feitas.length+'/7';
+const en=pick('en'),so=pick('so'),ok=en&&so;
+$('status').textContent=ok?'missões cumpridas':'Avalie energia e sono';
+const a=$('enviar');a.setAttribute('aria-disabled',ok?'false':'true');
+if(!ok){a.href='#';return}
+const nome=$('nome').value.trim()||'(sem nome)',mes=$('mes').value.trim();
+let t=`Check-in | Ciclo 21 Longevidade\nNome: ${nome}\n${mes?'Turma: '+mes+'\n':''}${w.t}\n\nMissões cumpridas: ${feitas.length}/7\n${feitas.map(x=>'✓ '+x).join('\n')}\n\nEnergia: ${en}/5\nSono: ${so}/5`;
+w.q.forEach((q,i)=>{const r=$('p'+i).value.trim();if(r)t+=`\n\n${q}\n${r}`});
+a.href='https://wa.me/5541997366799?text='+encodeURIComponent(t);
+}
+form.addEventListener('change',e=>{if(e.target.name==='sem')labels();upd()});
+form.addEventListener('input',upd);
+form.addEventListener('submit',e=>e.preventDefault());
+$('enviar').addEventListener('click',e=>{if($('enviar').getAttribute('aria-disabled')==='true')e.preventDefault()});
+labels();upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

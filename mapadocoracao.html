@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do Coração</title>
+<meta name="claude:search" content="Questionário de hábitos do Ciclo 21 Longevidade. A participante responde 15 perguntas sobre alimentação, movimento, sono e cuidados com o coração, vê sua pontuação de 0 a 30 e envia o resultado à nutricionista pelo WhatsApp. Página em bordô, dourado e creme, no estilo de um formulário elegante.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#EDE4D8;--card:#F7F2EB;--ink:#2B1A1E;--soft:#6B5358;--wine:#7B1535;--bord:#7B1535;--gold:#8A6A35;--line:#B8965A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-bottom:calc(150px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:300 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#7B1535;border-bottom:3px solid #B8965A;color:#F7F2EB;padding:56px 20px 64px}
+header .w,main{max-width:760px;margin:0 auto}
+header h1{font-size:clamp(38px,7vw,56px)}
+header p{margin:14px 0 0;max-width:600px;font-size:17px;color:#EDE4D8}
+header small{display:block;margin-top:18px;color:#D9BE8E;font-size:14px}
+</style>
+<header><div class="w">
+<h1>Mapa do Coração</h1>
+<p>Responda com sinceridade, pensando na sua rotina das últimas semanas. Leva cerca de 5 minutos, e no final você envia o resultado para mim pelo WhatsApp.</p>
+<small>Ciclo 21 Longevidade · Stephanie Araújo · Nutricionista cardiovascular · CRN8 13998</small>
+</div></header>
+
+<style>
+main{padding:32px 16px 20px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h2{font-size:26px;color:var(--wine);margin-bottom:6px}
+.card>p{margin:0 0 16px;color:var(--soft);font-size:15px}
+label.f{display:block;font-weight:400;margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FFFDF9;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:120px;resize:vertical}
+fieldset{border:0;margin:0;padding:18px 0;border-top:1px solid #D9C7AE}
+fieldset:first-of-type{border-top:0}
+legend{font-weight:400;padding:0;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #D9C7AE;border-radius:12px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--bord);background:#F3E4E7}
+input[type=radio],input[type=checkbox]{accent-color:#7B1535;width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid #B8965A;outline-offset:2px}
+.two{display:flex;flex-wrap:wrap;gap:8px}.two label{flex:1 1 200px}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+</style>
+<main>
+<form id="form" novalidate>
+<section class="card">
+<h2>Antes de começar</h2>
+<p>Seu resultado fica entre nós. Não é preciso informar peso, medidas, exames nem medicamentos.</p>
+<label class="f" for="nome">Seu primeiro nome</label>
+<input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Ex.: Helena">
+<label class="f" for="mes">Turma (mês)</label>
+<input type="text" id="mes" name="mes" placeholder="Ex.: Janeiro">
+<p class="f" style="margin:14px 0 6px;font-weight:400;color:var(--ink)">Em que momento você está?</p>
+<div class="opts two">
+<label><input type="radio" name="momento" id="m1" value="Dia 1" checked> Dia 1, início do ciclo</label>
+<label><input type="radio" name="momento" id="m21" value="Dia 21"> Dia 21, fim do ciclo</label>
+</div>
+</section>
+<div id="blocos" style="display:grid;gap:20px"></div>
+<section class="card" id="dep" hidden>
+<h2>Seu depoimento</h2>
+<p>Por favor, não cite peso, medidas nem resultados de exames.</p>
+<label class="f" for="depo">Como foi viver esses 21 dias? O que mudou na sua rotina e na forma como você se sente?</label>
+<textarea id="depo" name="depo"></textarea>
+<label class="check" for="aut"><input type="checkbox" id="aut" name="aut"> <span>Autorizo que a Stephanie compartilhe meu depoimento, com meu primeiro nome, nas redes sociais.</span></label>
+</section>
+</form>
+</main>
+
+<style>
+.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgb(0 0 0 / .08)}
+.bar .w{max-width:760px;margin:0 auto;display:flex;flex-wrap:nowrap;gap:12px;align-items:center;justify-content:space-between}
+.score{font-family:Lora,serif;font-size:28px;font-weight:700;color:var(--wine);line-height:1}
+.score small{font:400 14px Poppins,sans-serif;color:var(--soft);display:block;margin-top:4px}
+.send{flex:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 20px;border-radius:999px;background:#7B1535;color:#fff;text-decoration:none;font-weight:500}
+.send[aria-disabled=true]{background:#9C8A8E;pointer-events:none}
+.res{margin:0;font-size:15px}
+</style>
+<div class="bar" role="region" aria-label="Seu resultado"><div class="w">
+<div><div class="score"><span id="pts">0</span>/30<small id="faltam">Faltam 15 respostas</small></div></div>
+<a class="send" id="enviar" href="#" aria-disabled="true">Enviar pelo WhatsApp</a>
+</div></div>
+
+<style>
+#final{max-width:760px;margin:0 auto 24px;padding:0 16px}
+#final .card{border-color:#B8965A}
+#final h2{font-size:28px}
+#faixa{color:var(--gold);font-weight:500;margin:4px 0 10px}
+</style>
+<section id="final" hidden aria-live="polite"><div class="card">
+<h2>Seu resultado: <span id="pts2"></span> de 30</h2>
+<p id="faixa"></p>
+<p id="msg" style="margin:0"></p>
+<p style="margin:14px 0 0;color:var(--soft);font-size:14px">Este mapa avalia hábitos e não substitui consulta nem diagnóstico. Toque em "Enviar pelo WhatsApp" para me mandar o seu resultado.</p>
+</div></section>
+
+<script>
+{
+const B=[
+{t:'O prato que protege o coração',q:[
+['Qual gordura você mais usa para cozinhar e temperar?',['Azeite de oliva extravirgem','Óleo vegetal e azeite, meio a meio','Manteiga, banha ou margarina']],
+['Quantas porções de verduras e legumes você come por dia?',['3 ou mais','1 a 2','Quase nenhuma']],
+['Quantas frutas inteiras você come por dia?',['3 ou mais','1 a 2','Quase nenhuma']],
+['Quantas vezes por semana você come feijão, lentilha, grão-de-bico ou ervilha?',['4 vezes ou mais','2 a 3 vezes','1 vez ou menos']],
+['Quantas vezes por semana você come castanhas, nozes ou amendoim?',['3 vezes ou mais','1 a 2 vezes','Raramente']],
+['Quantas vezes por semana você come peixe?',['2 vezes ou mais','1 vez','Raramente']],
+['Com que frequência você consome refrigerante, doces, salgadinhos, embutidos ou congelados prontos?',['Raramente','2 a 4 vezes por semana','Quase todos os dias']]]},
+{t:'Cores e força',q:[
+['Quantas cores diferentes de vegetais e frutas costumam aparecer no seu dia?',['4 ou mais','2 a 3','1 ou nenhuma']],
+['Em quantas refeições do dia você inclui uma fonte de proteína (ovos, carnes, peixes, leguminosas, iogurte, queijo)?',['3 ou mais','2','1 ou nenhuma']],
+['Quanto tempo de atividade física moderada (caminhada rápida, dança, bicicleta) você faz por semana?',['150 minutos ou mais','60 a 149 minutos','Menos de 60 minutos']],
+['Quantas vezes por semana você faz exercícios de força (musculação, pilates, exercícios com peso)?',['2 vezes ou mais','1 vez','Nenhuma']]]},
+{t:'Noites que restauram',q:[
+['Quantas horas você costuma dormir por noite?',['7 a 9 horas','6 horas ou mais de 9','Menos de 6 horas']],
+['Você dorme e acorda em horários parecidos, inclusive no fim de semana?',['Quase sempre','Às vezes','Raramente']]]},
+{t:'Cuidado com o coração',q:[
+['Você fuma ou usa cigarro eletrônico?',['Nunca fumei ou parei há mais de 1 ano','Parei há menos de 1 ano','Sim']],
+['Você mediu pressão, colesterol e glicemia nos últimos 12 meses?',['Sim, os três','Um ou dois deles','Nenhum ou não sei']]]}
+];
+const F=[[0,12,'Hora de recomeçar','Você deu o passo mais importante: olhar para os seus hábitos com honestidade. Nos próximos dias, vamos construir uma nova base, um hábito de cada vez.'],
+[13,21,'Bom caminho','Seu coração já recebe bons cuidados. Agora vamos fortalecer os pontos que ainda pedem atenção para você viver mais e melhor.'],
+[22,30,'Coração em dia','Seus hábitos protegem o seu coração. O foco agora é manter a constância e aprofundar o que já funciona.']];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0;
+document.getElementById('blocos').innerHTML=B.map((b,bi)=>`<section class="card"><h2>${bi+1}. ${esc(b.t)}</h2>${b.q.map(q=>{n++;const k=n;return `<fieldset><legend>${k}. ${esc(q[0])}</legend><div class="opts">${q[1].map((o,i)=>`<label><input type="radio" name="q${k}" id="q${k}_${i}" value="${2-i}"> ${esc(o)}</label>`).join('')}</div></fieldset>`}).join('')}</section>`).join('');
+const $=i=>document.getElementById(i),form=$('form');
+function val(k){const r=form.querySelector(`input[name=q${k}]:checked`);return r?+r.value:null}
+function upd(){
+let tot=0,resp=0,k=0;const parc=B.map(b=>{let s=0;b.q.forEach(()=>{k++;const v=val(k);if(v!==null){s+=v;tot+=v;resp++}});return s});
+const d21=$('m21').checked;$('dep').hidden=!d21;
+$('pts').textContent=tot;const falta=15-resp;
+$('faltam').textContent=falta?`Faltam ${falta} resposta${falta>1?'s':''}`:'Mapa completo';
+const ok=!falta;const a=$('enviar');a.setAttribute('aria-disabled',ok?'false':'true');$('final').hidden=!ok;
+if(!ok){a.href='#';return}
+const f=F.find(x=>tot>=x[0]&&tot<=x[1]);$('pts2').textContent=tot;$('faixa').textContent=f[2];$('msg').textContent=f[3];
+const q15=form.querySelector('input[name=q15]:checked').parentElement.textContent.trim();
+const nome=$('nome').value.trim()||'(sem nome)',mes=$('mes').value.trim();
+let t=`Mapa do Coração | Ciclo 21 Longevidade\nNome: ${nome}\n${mes?'Turma: '+mes+'\n':''}Momento: ${d21?'Dia 21':'Dia 1'}\nPontuação: ${tot}/30 (${f[2]})\n\nPrato que protege: ${parc[0]}/14\nCores e força: ${parc[1]}/8\nSono: ${parc[2]}/4\nCuidado com o coração: ${parc[3]}/4\nExames nos últimos 12 meses: ${q15}`;
+if(d21){const dp=$('depo').value.trim();if(dp)t+=`\n\nDepoimento: ${dp}\nAutorizo compartilhar: ${$('aut').checked?'Sim':'Não'}`}
+a.href='https://wa.me/5541997366799?text='+encodeURIComponent(t);
+}
+form.addEventListener('input',upd);form.addEventListener('change',upd);
+form.addEventListener('submit',e=>e.preventDefault());
+$('enviar').addEventListener('click',e=>{if($('enviar').getAttribute('aria-disabled')==='true'){e.preventDefault()}});
+upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
